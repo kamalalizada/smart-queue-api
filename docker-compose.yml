@@ -17,5 +17,20 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    build:
+      context: .
+      dockerfile: src/SmartQueue.Api/Dockerfile
+    container_name: smartqueue-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Development enables Swagger and applies migrations on startup.
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=smartqueue;Username=smartqueue;Password=smartqueue
+    ports:
+      - "8080:8080"
+
 volumes:
   pgdata:
