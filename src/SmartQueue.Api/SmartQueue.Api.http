@@ -1,3 +1,22 @@
-@SmartQueue.Api_HostAddress = http://localhost:5056
+@host = http://localhost:5056
 
-# Endpoint-lər mərhələ 2-də əlavə olunacaq
+### Add a customer to the queue
+POST {{host}}/api/queue
+Content-Type: application/json
+
+{ "name": "Aysel" }
+
+### Show the queue (serving + waiting)
+GET {{host}}/api/queue
+
+### Show one customer and their position
+GET {{host}}/api/queue/1
+
+### Call the next customer to counter 1
+POST {{host}}/api/queue/next
+Content-Type: application/json
+
+{ "counter": 1 }
+
+### Remove a waiting customer from the queue
+DELETE {{host}}/api/queue/2
