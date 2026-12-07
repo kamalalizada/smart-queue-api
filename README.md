@@ -1,5 +1,7 @@
 # Smart Queue API
 
+## Layihə haqqında
+
 Kiçik xidmət mərkəzi üçün növbə idarəetmə API-si. Müştərilər növbəyə yazılır, operatorlar (counter-lər) növbəti müştərini çağırır, müştəri növbədəki yerini görə və növbədən çıxa bilər.
 
 - Bir ortaq növbə, bir neçə operator (default 5, `appsettings.json` → `Queue:CounterCount`).
@@ -24,7 +26,7 @@ Kiçik xidmət mərkəzi üçün növbə idarəetmə API-si. Müştərilər növ
 Lazım olan: [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/kamalalizada/smart-queue-api.git
 cd smart-queue-api
 docker compose up --build
 ```
@@ -70,14 +72,14 @@ Xətalar standart [ProblemDetails](https://www.rfc-editor.org/rfc/rfc9457) forma
 
 ```http
 POST /api/queue
-{ "name": "Aysel" }
+{ "name": "Kamal" }
 ```
 
 ```json
 201 Created
 {
   "id": 1,
-  "name": "Aysel",
+  "name": "Kamal",
   "status": "Waiting",
   "position": 1,
   "counter": null,
@@ -108,7 +110,7 @@ Növbə boşdursa, `204 No Content` qaytarılır (əvvəlki müştəri yenə `Co
 GET /api/queue → 200 OK
 {
   "serving": [
-    { "id": 1, "name": "Aysel", "status": "Serving", "counter": 2, "position": null, ... }
+    { "id": 1, "name": "Kamal", "status": "Serving", "counter": 2, "position": null, ... }
   ],
   "waiting": [
     { "id": 2, "name": "Murad", "status": "Waiting", "position": 1, ... },
